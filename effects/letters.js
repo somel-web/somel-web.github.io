@@ -1,32 +1,11 @@
 (() => {
-  // 1. Récupération des nœuds de texte visibles
-  accessAccueil(new URLSearchParams(window.location.search).get('sim'),'');
-  const textNodes = [];
-  const walker = document.createTreeWalker(
-    document.body,
-    NodeFilter.SHOW_TEXT,
-    {
-      acceptNode: (node) => {
-        const tag = node.parentElement?.tagName;
-        if (!node.nodeValue.trim() || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT'].includes(tag)) {
-          return NodeFilter.FILTER_REJECT;
-        }
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    }
-  );
-
-  let currentNode;
-  while ((currentNode = walker.nextNode())) {
-    textNodes.push({
-      node: currentNode,
-      original: currentNode.nodeValue
-    });
+  // 0. Exécution préalable de accessAccueil
+  const simParam = new URLSearchParams(window.location.search).get('sim');
+  if (typeof accessAccueil === 'function') {
+    accessAccueil(simParam, '');
   }
 
-  if (textNodes.length === 0) return;
-
-  // 2. Caractères de corruption et diacritiques Zalgo
+  // Caractères de corruption et diacritiques Zalgo
   const glitchChars = '░▒▓█▄▀■□▪▫▬▲►▼◄◊○●◘◙@#$%&*?¡¿§¶†‡¥£€';
   const zalgoMarks = [
     '\u0300', '\u0301', '\u0302', '\u0303', '\u0308', '\u030A', '\u0311',
@@ -51,44 +30,69 @@
     }).join('');
   }
 
-  function restoreText() {
-    for (const item of textNodes) {
-      item.node.nodeValue = item.original;
-    }
-  }
-
-  // 3. Gestion des 5 cycles (1s actif / 1s pause)
-  let count = 0;
-  const maxRepeats = 5;
-
-  function triggerBurst() {
-    if (count >= maxRepeats) return;
-    count++;
-
-    // Intensité croissante à chaque répétition (de 35% à 75%)
-    const intensity = 0.25 + (count * 0.1);
-
-    // Animation de grésillement du texte pendant 1 seconde
-    const glitchInterval = setInterval(() => {
-      for (const item of textNodes) {
-        if (Math.random() < 0.55) {
-          item.node.nodeValue = corruptString(item.original, intensity);
+  // Attente de 5 secondes pour laisser accessAccueil() afficher le nouveau contenu
+  setTimeout(() => {
+    // 1. Capture des nœuds de texte présents après le chargement
+    const textNodes = [];
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: (node) => {
+          const tag = node.parentElement?.tagName;
+          if (!node.nodeValue.trim() || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT'].includes(tag)) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
         }
       }
-    }, 90);
+    );
 
-    // Arrêt après 1 seconde (1000 ms)
-    setTimeout(() => {
-      clearInterval(glitchInterval);
-      restoreText();
+    let currentNode;
+    while ((currentNode = walker.nextNode())) {
+      textNodes.push({
+        node: currentNode,
+        original: currentNode.nodeValue
+      });
+    }
 
-      // Si ce n'est pas la 5e fois, attendre 1 seconde avant la suivante
-      if (count < maxRepeats) {
-        setTimeout(triggerBurst, 1000);
+    if (textNodes.length === 0) return;
+
+    function restoreText() {
+      for (const item of textNodes) {
+        item.node.nodeValue = item.original;
       }
-    }, 1000);
-  }
+    }
 
-  // 4. Attente initiale de 5 secondes (10000 ms)
-  setTimeout(triggerBurst, 10000);
+    // 2. Gestion des 5 cycles (1s actif / 1s pause)
+    let count = 0;
+    const maxRepeats = 5;
+
+    function triggerBurst() {
+      if (count >= maxRepeats) return;
+      count++;
+
+      const intensity = 0.25 + (count * 0.1);
+
+      const glitchInterval = setInterval(() => {
+        for (const item of textNodes) {
+          if (Math.random() < 0.55) {
+            item.node.nodeValue = corruptString(item.original, intensity);
+          }
+        }
+      }, 90);
+
+      setTimeout(() => {
+        clearInterval(glitchInterval);
+        restoreText();
+
+        if (count < maxRepeats) {
+          setTimeout(triggerBurst, 1000);
+        }
+      }, 1000);
+    }
+
+    // Lancement immédiat du premier cycle à T+5s
+    triggerBurst();
+  }, 5000);
 })();
