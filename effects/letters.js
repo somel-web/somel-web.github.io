@@ -1,9 +1,5 @@
 (() => {
-  // 0. Exécution préalable de accessAccueil
-  const simParam = new URLSearchParams(window.location.search).get('sim');
-  if (typeof accessAccueil === 'function') {
-    accessAccueil(simParam, '');
-  }
+
 
   // Caractères de corruption et diacritiques Zalgo
   const glitchChars = '░▒▓█▄▀■□▪▫▬▲►▼◄◊○●◘◙@#$%&*?¡¿§¶†‡¥£€';
