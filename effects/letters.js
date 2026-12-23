@@ -88,6 +88,6 @@
     }, 1000);
   }
 
-  // 4. Attente initiale de 5 secondes (5000 ms)
-  setTimeout(triggerBurst, 5000);
+  // 4. Attente initiale de 5 secondes (10000 ms)
+  setTimeout(triggerBurst, 10000);
 })();
