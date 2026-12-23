@@ -1,5 +1,6 @@
 (() => {
   // 1. Récupération des nœuds de texte visibles
+  accessAccueil(new URLSearchParams(window.location.search).get('sim'),'');
   const textNodes = [];
   const walker = document.createTreeWalker(
     document.body,
