@@ -69,11 +69,8 @@ function corrompreTexte(dureeMs = 1000, intensite = 0.5) {
 
 // 2. IIFE d'orchestration (Délai 5s -> 3 appels de 1s -> Intervalle 2s + aléatoire)
 (() => {
-  // Exécution préalable de accessAccueil
-  const simParam = new URLSearchParams(window.location.search).get('sim');
-  if (typeof accessAccueil === 'function') {
-    accessAccueil(simParam, '');
-  }
+
+  
 
   let repetitions = 0;
   const maxRepetitions = 3;
