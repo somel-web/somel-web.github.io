@@ -93,5 +93,5 @@ function corrompreTexte(dureeMs = 1000, intensite = 0.5) {
   }
 
   // Délai initial de 5 secondes avant le 1er déclenchement
-  setTimeout(lancerSequence, 5000);
+  setTimeout(lancerSequence, 10000);
 })();
