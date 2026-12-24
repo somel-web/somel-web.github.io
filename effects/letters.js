@@ -79,6 +79,7 @@ function corrompreTexte(dureeMs = 1000, intensite = 0.5) {
 
   function lancerSequence() {
     if (repetitions >= maxRepetitions) return;
+    if (document.querySelector('[name="divBlocResumeAppel"]') !== null) {
     repetitions++;
 
     // Déclenche l'effet pendant 1 seconde (intensité croissante)
@@ -90,6 +91,7 @@ function corrompreTexte(dureeMs = 1000, intensite = 0.5) {
       const delaiAleatoire = Math.floor(Math.random() * 1500);
       setTimeout(lancerSequence, dureeEffet + intervalleBase + delaiAleatoire);
     }
+      }
   }
 
   // Délai initial de 5 secondes avant le 1er déclenchement
