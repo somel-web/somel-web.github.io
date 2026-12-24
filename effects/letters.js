@@ -73,9 +73,9 @@ function corrompreTexte(dureeMs = 1000, intensite = 0.5) {
   
 
   let repetitions = 0;
-  const maxRepetitions = 3;
+  const maxRepetitions = 2;
   const dureeEffet = 1000;      // 1 seconde
-  const intervalleBase = 2000;  // 2 secondes
+  const intervalleBase = 3000;  // 3 secondes
 
   function lancerSequence() {
     if (repetitions >= maxRepetitions) return;
