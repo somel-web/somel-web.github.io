@@ -84,14 +84,14 @@ function corrompreTexte(dureeMs = 1000, intensite = 0.5) {
 
     // Déclenche l'effet pendant 1 seconde (intensité croissante)
     corrompreTexte(dureeEffet, 0.35 + (repetitions * 0.15));
-
+ }
     // Planifie la prochaine exécution si on n'a pas atteint 3 fois
     if (repetitions < maxRepetitions) {
       // Attente de 1s (fin de l'effet) + 2s d'intervalle + jitter aléatoire (0 à 1.5s)
       const delaiAleatoire = Math.floor(Math.random() * 1500);
       setTimeout(lancerSequence, dureeEffet + intervalleBase + delaiAleatoire);
     }
-      }
+     
   }
 
   // Délai initial de 5 secondes avant le 1er déclenchement
